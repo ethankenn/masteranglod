@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merch · MasterAnglod</title>
+<meta name="description" content="Official MasterAnglod merch: the crowned skateboarding penguin on tees, long-sleeves and hoodies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
@@ -37,55 +38,32 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px}
-.hero{text-align:center;padding:56px 0 64px;background:radial-gradient(60% 80% at 50% 0%,var(--glow),transparent 70%)}
-.crown{width:150px;height:auto;display:block;margin:0 auto -6px;transform:rotate(-6deg)}
-h1,h2{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(1.75rem,8.4vw,5.6rem);letter-spacing:.01em;overflow-wrap:anywhere}
-.tag{font-size:1.35rem;font-weight:700;color:var(--pink);margin:14px 0 6px}
-.sub{color:var(--muted);max-width:34ch;margin:0 auto 28px}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--text)}
+h1,h2,h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(2.4rem,9vw,4.4rem);letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--text)}
 .btn.main{background:var(--pink);color:var(--on-accent);border-color:var(--pink)}
 .btn.alt{background:transparent;color:var(--text)}
-.count{margin:26px 0 0;font-weight:700}
-.count strong{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.6rem;color:var(--cyan)}
-.count span{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
-section{padding:46px 0}
-h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:18px}
-.feature{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;background:var(--surface);border:3px solid var(--line);border-radius:26px;padding:22px}
-.thumb{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(120deg,#ff4fa3,#b36bff 55%,#35d0f0);display:grid;place-items:center;font-size:4rem}
-.feature h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.5rem;margin:0 0 8px}
-.feature p{margin:0 0 16px;color:var(--muted)}
-@media(min-width:720px){.feature{grid-template-columns:1fr 1fr;padding:28px}}
-.streams{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
-.streams li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:3px solid var(--line)}
-.len{font-family:"Bowlby One","Arial Black",Impact,sans-serif;color:var(--gold);min-width:5.4ch;font-size:1.25rem}
-.streams a{font-weight:700;text-decoration:none;font-size:1.1rem}
-.streams a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px}
-.when{color:var(--muted);font-size:.95rem;display:block;font-weight:500}
-.end{text-align:center;padding:30px 0 70px}
-.end p{color:var(--muted);margin:0 0 22px}
-footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:0 auto;padding:14px 22px}
 .top .name{font-family:"Bowlby One","Arial Black",Impact,sans-serif;text-decoration:none;font-size:1.1rem}
-.top .btn{padding:8px 20px;min-height:44px;display:inline-flex;align-items:center}
-.btn{min-height:44px}
+.top .btn{padding:8px 20px}
+.hero{text-align:center;padding:34px 0 26px;background:radial-gradient(60% 80% at 50% 0%,var(--glow),transparent 70%)}
+.hero p{color:var(--muted);max-width:40ch;margin:14px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;padding:24px 0 10px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:3px solid var(--line);border-radius:26px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--pink)}
+.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.price{font-family:"Bowlby One","Arial Black",Impact,sans-serif;color:var(--gold);font-size:1.3rem}
+.card .btn{margin-top:10px;padding:10px 20px}
+.all{text-align:center;padding:26px 0 64px}
+.all p{color:var(--muted);margin:0 0 18px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
 @media(max-width:600px){
   body{font-size:16px}
   .wrap,.top{padding-left:16px;padding-right:16px}
-  .hero{padding:24px 0 44px}
-  .crown{width:110px}
-  .tag{font-size:1.15rem}
-  .btns .btn{flex:1 1 100%;text-align:center}
-  section{padding:32px 0}
-  .feature{padding:16px;border-radius:20px}
-  .feature .btn{display:block;text-align:center}
-  .streams li{gap:12px}
-  .len{min-width:4.6ch;font-size:1.05rem}
 }
-.soon{text-align:center;padding-top:60px;padding-bottom:80px}
-.soon .box{background:var(--surface);border:3px solid var(--line);border-radius:26px;padding:48px 22px;margin-bottom:28px}
-.soon p{color:var(--muted);margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -93,13 +71,46 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
   <a class="name" href="./">MasterAnglod</a>
   <a class="btn alt" href="./">Home</a>
 </nav>
-<main class="wrap soon">
-  <div class="box">
+<header class="hero">
+  <div class="wrap">
     <h1>Merch</h1>
-    <h2 style="margin-top:22px">No merch available yet!</h2>
-    <p>Check back soon.</p>
+    <p>The crowned skateboarding penguin, on stuff you can wear. Printed to order and shipped to you.</p>
   </div>
-  <a class="btn main" href="https://www.youtube.com/@MasterAnglod?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="https://masteranglod-shop.fourthwall.com/products/masteranglod-t-shirt" target="_blank" rel="noopener">
+      <img src="https://imgproxy.fourthwall.dev/9L5kWLLUS_OgpmIIW_I-QfYytW8ATwxwSaLETHf2DNk/w:360/sm:1/enc/sEG4zWC_NbGWDwRT/yrBgrQnDznotYqEW/DurISPOE-PwBCQUP/n0cRSnlnCy5hBF0t/0oq69B98Y-uU3TeU/a109izTEM0wLWFX8/puSVRMJbWk7DnfJg/hOFect6KVwK3fd1t/VDepOtE-MLG6WPGT/ZWsxz1UQCEf_0b3D/ZCXojyx5svaQ511G/ai3dGq3mbfldd6QZ/lBMdNMRPN4xtXaFd/VF16ww-93x6-BWaD/FevimHN5I9s.jpg" alt="Black MasterAnglod T-shirt with the crowned penguin on the left chest" loading="lazy">
+      <div class="body">
+        <h3>T-Shirt</h3>
+        <p>Soft, lightweight everyday tee. Penguin on the chest, kickflip penguin on the back.</p>
+        <span class="price">$20</span>
+        <span class="btn main">Buy now</span>
+      </div>
+    </a>
+    <a class="card" href="https://masteranglod-shop.fourthwall.com/products/masteranglod-long-sleeve-shirt" target="_blank" rel="noopener">
+      <img src="https://imgproxy.fourthwall.dev/zGK-2fdGKccR9shAzAwxZwGeAYvfXI0ataeoE9sXUJI/w:360/sm:1/enc/EAAUpMCUs3cDj5uW/PRlNZemgyjfW4Dkz/JKOiOu_0mYBuwNGG/fZHMGJmIB8oahol7/jTWTjRnZpwyODpuA/TShBr-MGbgYYS3LG/pHrer933QodgiuW4/eSaXD2wnno1E51PR/qPd2RMDVkb3GrA5c/16CItVdw3GZBbBU8/mQ_9pz3Ck-2lyxe6/06huSKKG3z1NOCfa/IriHHD9mJz3wPmxp/F018NQNQSINCAYLt/djkDuZeq3Qs.jpg" alt="Black MasterAnglod long-sleeve shirt with the crowned penguin on the left chest" loading="lazy">
+      <div class="body">
+        <h3>Long-Sleeve</h3>
+        <p>Classic cotton long-sleeve. Perfect for colder late-night streams.</p>
+        <span class="price">$28</span>
+        <span class="btn main">Buy now</span>
+      </div>
+    </a>
+    <a class="card" href="https://masteranglod-shop.fourthwall.com/products/masteranglod-hoodie" target="_blank" rel="noopener">
+      <img src="https://imgproxy.fourthwall.dev/nIsQ-E0lrUEXQ0WyKRXhTIryjk5T_qKMyfx8Qqn3xfs/w:360/sm:1/enc/GIKp4XleWwOw5xo8/7XIiaxfFxpyKuAGo/MNrU12suv7VoZDEo/zmQxPID259Hseas-/HjIyGDZfZGhqHCjz/iWtwrUHG_uj3LwHQ/NDxN3j6MRsf3l7H6/hcUfSRRSRHvxAx5j/bcMfG1sVKb67H5eO/s2oD6dbq4J2ODMJX/-VqQsUoX4xL3rtd0/V3Tmj6TH778wQt5f/YP1r6p_uAMYfZAvT/OC5cqr2TQf2TaQ-_/kbt1T28kYmU.jpg" alt="Black MasterAnglod hoodie with the crowned penguin on the left chest" loading="lazy">
+      <div class="body">
+        <h3>Hoodie</h3>
+        <p>Cozy premium pullover hoodie with the full penguin artwork front and back.</p>
+        <span class="price">$40</span>
+        <span class="btn main">Buy now</span>
+      </div>
+    </a>
+  </div>
+  <div class="all">
+    <p>Prices in USD. Sizes, colors and checkout are on the shop.</p>
+    <a class="btn alt" href="https://masteranglod-shop.fourthwall.com/collections/all" target="_blank" rel="noopener">Visit the full shop</a>
+  </div>
 </main>
 <footer>MasterAnglod’s fan page</footer>
 </body>
