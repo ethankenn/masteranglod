@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MasterAnglod</title>
 <meta name="claude:search" content="Fan page for MasterAnglod, a gaming YouTube channel with a crowned penguin mascot. Visitors can read about the channel, open a merch page, see a featured BeamNG.Drive history video and recent R.E.P.O. streams, and open the channel to subscribe. Bold purple, pink and gold look. Similar to a streamer landing page.">
@@ -154,8 +155,12 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
     try {
       const url = "https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle="
         + encodeURIComponent(HANDLE) + "&key=" + encodeURIComponent(API_KEY);
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(url, { referrerPolicy: "strict-origin-when-cross-origin", cache: "no-store" });
+      if (!res.ok) {
+        let why = res.status;
+        try { why += " " + ((await res.json()).error.errors[0].reason || ""); } catch (_) {}
+        throw new Error(why);
+      }
       const data = await res.json();
       const stats = data.items && data.items[0] && data.items[0].statistics;
       if (!stats || stats.hiddenSubscriberCount) return;
@@ -164,6 +169,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
         new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     } catch (e) {
       console.warn("Subscriber count update failed:", e);
+      asof.textContent = "live count unavailable right now (" + e.message + ")";
     }
   }
 
