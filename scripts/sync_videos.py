@@ -15,6 +15,7 @@ Exit codes: 0 = ok or a temporary failure that was skipped (state untouched),
 import json
 import os
 import random
+import re
 import sys
 import time
 import urllib.error
@@ -37,13 +38,26 @@ THUMB_ORDER = ["maxresdefault", "sddefault", "hqdefault", "mqdefault"]
 RECHECK_THUMBS_FOR = timedelta(days=3)  # new uploads often get maxres a bit later
 
 
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+THUMB_URL = re.compile(r"https://(i\d?\.ytimg\.com|img\.youtube\.com)/[\w./-]+")
+MAX_RESPONSE = 5 * 1024 * 1024  # feeds and API replies are a few KB
+
+
+def safe(msg):
+    """Hide the API key, and keep video titles from starting a fake Actions command."""
+    msg = str(msg)
+    if API_KEY:
+        msg = msg.replace(API_KEY, "***")
+    return " ".join(msg.splitlines())
+
+
 def log(msg):
-    print(msg, flush=True)
+    print(safe(msg), flush=True)
 
 
 def warn(msg):
     # Shows as a yellow annotation in the Actions run summary.
-    print(f"::warning::{msg}", flush=True)
+    print(f"::warning::{safe(msg)}", flush=True)
 
 
 class TemporaryError(Exception):
@@ -57,7 +71,10 @@ def request(url, method="GET", attempts=4, timeout=20):
         try:
             req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read() if method == "GET" else b""
+                body = r.read(MAX_RESPONSE + 1) if method == "GET" else b""
+                if len(body) > MAX_RESPONSE:
+                    raise TemporaryError("response was unexpectedly large")
+                return r.status, body
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return 404, b""
@@ -67,7 +84,7 @@ def request(url, method="GET", attempts=4, timeout=20):
             last = f"HTTP {e.code}"
             retryable = e.code == 429 or e.code >= 500
             if not retryable:
-                raise TemporaryError(f"{last} for {url}")
+                raise TemporaryError(f"{last} for {url.split('?')[0]}")
             wait = e.headers.get("Retry-After")
             delay = float(wait) if wait and wait.isdigit() else 2 ** i * 3
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
@@ -84,6 +101,8 @@ def fetch_feed():
     status, body = request(FEED_URL)
     if status != 200 or not body:
         raise TemporaryError(f"feed returned {status}")
+    if b"<!DOCTYPE" in body or b"<!ENTITY" in body:
+        raise TemporaryError("feed contained unexpected XML declarations")
     try:
         root = ET.fromstring(body)
     except ET.ParseError as e:
@@ -91,17 +110,18 @@ def fetch_feed():
     items = []
     for entry in root.findall("a:entry", NS):
         vid = entry.findtext("yt:videoId", default="", namespaces=NS).strip()
-        if len(vid) != 11:
+        if not VIDEO_ID.fullmatch(vid):
             continue
         link = entry.find("a:link", NS)
         href = link.get("href", "") if link is not None else ""
         thumb = entry.find("media:group/media:thumbnail", NS)
+        feed_thumb = thumb.get("url", "") if thumb is not None else ""
         items.append({
             "id": vid,
             "title": (entry.findtext("a:title", default="", namespaces=NS) or "").strip(),
             "published": entry.findtext("a:published", default="", namespaces=NS),
             "type": "short" if "/shorts/" in href else "video",
-            "feed_thumb": thumb.get("url") if thumb is not None else None,
+            "feed_thumb": feed_thumb if THUMB_URL.fullmatch(feed_thumb) else None,
         })
     return items
 
@@ -151,13 +171,12 @@ def enrich_with_api(videos):
                 v["type"] = "stream"
             thumbs = it.get("snippet", {}).get("thumbnails", {})
             for key in ("maxres", "standard", "high", "medium"):
-                if key in thumbs:
+                if key in thumbs and THUMB_URL.fullmatch(thumbs[key].get("url", "")):
                     v["thumbnail"] = thumbs[key]["url"]
                     break
 
 
 def iso_duration_to_seconds(s):
-    import re
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
     if not m:
         return None
