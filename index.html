@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MasterAnglod</title>
+<meta name="claude:search" content="Fan page for MasterAnglod, a gaming YouTube channel with a crowned penguin mascot. Visitors can read about the channel, see a featured BeamNG.Drive history video and recent R.E.P.O. streams, and open the channel to subscribe. Bold purple, pink and gold look. Similar to a streamer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f5edff; --surface:#ffffff; --text:#1d1233; --muted:#5b4a7a;
+  --pink:#d11a7c; --cyan:#0b86a8; --gold:#e8a900; --line:#d9c6f5; --on-accent:#ffffff;
+  --glow:#ffd6ef;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#150d26; --surface:#21153b; --text:#f6efff; --muted:#bfaedf;
+    --pink:#ff4fa3; --cyan:#35d0f0; --gold:#ffc83d; --line:#3b2a63; --on-accent:#1a0d2e;
+    --glow:#4a1f5f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#150d26; --surface:#21153b; --text:#f6efff; --muted:#bfaedf;
+  --pink:#ff4fa3; --cyan:#35d0f0; --gold:#ffc83d; --line:#3b2a63; --on-accent:#1a0d2e;
+  --glow:#4a1f5f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+.hero{text-align:center;padding:56px 0 64px;background:radial-gradient(60% 80% at 50% 0%,var(--glow),transparent 70%)}
+.crown{width:150px;height:auto;display:block;margin:0 auto -6px;transform:rotate(-6deg)}
+h1,h2{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,11vw,5.6rem);letter-spacing:.01em}
+.tag{font-size:1.35rem;font-weight:700;color:var(--pink);margin:14px 0 6px}
+.sub{color:var(--muted);max-width:34ch;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--text)}
+.btn.main{background:var(--pink);color:var(--on-accent);border-color:var(--pink)}
+.btn.alt{background:transparent;color:var(--text)}
+.count{margin:26px 0 0;font-weight:700}
+.count strong{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.6rem;color:var(--cyan)}
+.count span{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
+section{padding:46px 0}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:18px}
+.feature{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;background:var(--surface);border:3px solid var(--line);border-radius:26px;padding:22px}
+.thumb{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(120deg,#ff4fa3,#b36bff 55%,#35d0f0);display:grid;place-items:center;font-size:4rem}
+.feature h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.5rem;margin:0 0 8px}
+.feature p{margin:0 0 16px;color:var(--muted)}
+@media(min-width:720px){.feature{grid-template-columns:1fr 1fr;padding:28px}}
+.streams{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
+.streams li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:3px solid var(--line)}
+.len{font-family:"Bowlby One","Arial Black",Impact,sans-serif;color:var(--gold);min-width:5.4ch;font-size:1.25rem}
+.streams a{font-weight:700;text-decoration:none;font-size:1.1rem}
+.streams a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.when{color:var(--muted);font-size:.95rem;display:block;font-weight:500}
+.end{text-align:center;padding:30px 0 70px}
+.end p{color:var(--muted);margin:0 0 22px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg class="crown" viewBox="0 0 120 80" role="img" aria-label="Golden crown with colorful gems">
+      <path d="M10 66 L16 24 L40 44 L60 12 L80 44 L104 24 L110 66 Z" fill="#ffc83d" stroke="#1d1233" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="10" y="62" width="100" height="12" rx="4" fill="#ffc83d" stroke="#1d1233" stroke-width="4"/>
+      <circle cx="60" cy="14" r="6" fill="#35d0f0" stroke="#1d1233" stroke-width="3"/>
+      <circle cx="16" cy="24" r="5" fill="#ff4fa3" stroke="#1d1233" stroke-width="3"/>
+      <circle cx="104" cy="24" r="5" fill="#b36bff" stroke="#1d1233" stroke-width="3"/>
+      <circle cx="38" cy="68" r="3.5" fill="#ff4fa3"/><circle cx="60" cy="68" r="3.5" fill="#35d0f0"/><circle cx="82" cy="68" r="3.5" fill="#b36bff"/>
+    </svg>
+    <h1>MasterAnglod</h1>
+    <p class="tag">High tier chocolate milk cow.</p>
+    <p class="sub">Gaming videos and late-night streams with the boys.</p>
+    <div class="btns">
+      <a class="btn main" href="https://www.youtube.com/@MasterAnglod?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="btn alt" href="https://www.youtube.com/@MasterAnglod/videos" target="_blank" rel="noopener">Browse videos</a>
+    </div>
+    <p class="count"><strong id="subs">94</strong> subscribers<span id="asof">as of December 21, 2026</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Start here</h2>
+    <div class="feature">
+      <div class="thumb" aria-hidden="true">🏜️🚗</div>
+      <div>
+        <h3>The History of BeamNG.Drive!</h3>
+        <p>All about the history of the popular game BeamNG.Drive, one of my favorite games of all time.</p>
+        <a class="btn main" href="https://www.youtube.com/@MasterAnglod/videos" target="_blank" rel="noopener">Find it on the channel</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent streams</h2>
+    <ul class="streams">
+      <li><span class="len">1:47:53</span><div><a href="https://www.youtube.com/@MasterAnglod/streams" target="_blank" rel="noopener">Late night R.E.P.O with the boys!! (NEW MAPS!!)</a></div></li>
+      <li><span class="len">1:16:43</span><div><a href="https://www.youtube.com/@MasterAnglod/streams" target="_blank" rel="noopener">two silly men explore the underground.</a></div></li>
+      <li><span class="len">48:39</span><div><a href="https://www.youtube.com/@MasterAnglod/streams" target="_blank" rel="noopener">R.E.P.O with the boys</a></div></li>
+    </ul>
+  </section>
+
+  <section class="end">
+    <h2>Like the video and subscribe!</h2>
+    <p>New streams and videos land on the channel first.</p>
+    <a class="btn main" href="https://www.youtube.com/@MasterAnglod?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+  </section>
+</main>
+<footer>MasterAnglod’s fan page</footer>
+<script>
+{
+  // Paste your YouTube Data API key between the quotes.
+  const API_KEY = "AIzaSyAP79M9BjnJYQEy2V8-jJ1C2j9X7FOy-KI";
+  const HANDLE = "@MasterAnglod";
+  const subs = document.getElementById("subs");
+  const asof = document.getElementById("asof");
+
+  async function update() {
+    if (!API_KEY || API_KEY.startsWith("PASTE")) return;
+    try {
+      const url = "https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle="
+        + encodeURIComponent(HANDLE) + "&key=" + encodeURIComponent(API_KEY);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      const stats = data.items && data.items[0] && data.items[0].statistics;
+      if (!stats || stats.hiddenSubscriberCount) return;
+      subs.textContent = Number(stats.subscriberCount).toLocaleString();
+      asof.textContent = "live from YouTube · updated " +
+        new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    } catch (e) {
+      console.warn("Subscriber count update failed:", e);
+    }
+  }
+
+  update();
+  setInterval(update, 5 * 60 * 1000); // refresh every 5 minutes
+}
+</script>
+</body>
+</html>
