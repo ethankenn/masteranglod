@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merch · MasterAnglod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f5edff; --surface:#ffffff; --text:#1d1233; --muted:#5b4a7a;
+  --pink:#d11a7c; --cyan:#0b86a8; --gold:#e8a900; --line:#d9c6f5; --on-accent:#ffffff;
+  --glow:#ffd6ef;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#150d26; --surface:#21153b; --text:#f6efff; --muted:#bfaedf;
+    --pink:#ff4fa3; --cyan:#35d0f0; --gold:#ffc83d; --line:#3b2a63; --on-accent:#1a0d2e;
+    --glow:#4a1f5f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#150d26; --surface:#21153b; --text:#f6efff; --muted:#bfaedf;
+  --pink:#ff4fa3; --cyan:#35d0f0; --gold:#ffc83d; --line:#3b2a63; --on-accent:#1a0d2e;
+  --glow:#4a1f5f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.6;overflow-x:clip}
+*{min-width:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+.hero{text-align:center;padding:56px 0 64px;background:radial-gradient(60% 80% at 50% 0%,var(--glow),transparent 70%)}
+.crown{width:150px;height:auto;display:block;margin:0 auto -6px;transform:rotate(-6deg)}
+h1,h2{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(1.75rem,8.4vw,5.6rem);letter-spacing:.01em;overflow-wrap:anywhere}
+.tag{font-size:1.35rem;font-weight:700;color:var(--pink);margin:14px 0 6px}
+.sub{color:var(--muted);max-width:34ch;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--text)}
+.btn.main{background:var(--pink);color:var(--on-accent);border-color:var(--pink)}
+.btn.alt{background:transparent;color:var(--text)}
+.count{margin:26px 0 0;font-weight:700}
+.count strong{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.6rem;color:var(--cyan)}
+.count span{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
+section{padding:46px 0}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:18px}
+.feature{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;background:var(--surface);border:3px solid var(--line);border-radius:26px;padding:22px}
+.thumb{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(120deg,#ff4fa3,#b36bff 55%,#35d0f0);display:grid;place-items:center;font-size:4rem}
+.feature h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.5rem;margin:0 0 8px}
+.feature p{margin:0 0 16px;color:var(--muted)}
+@media(min-width:720px){.feature{grid-template-columns:1fr 1fr;padding:28px}}
+.streams{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
+.streams li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:3px solid var(--line)}
+.len{font-family:"Bowlby One","Arial Black",Impact,sans-serif;color:var(--gold);min-width:5.4ch;font-size:1.25rem}
+.streams a{font-weight:700;text-decoration:none;font-size:1.1rem}
+.streams a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.when{color:var(--muted);font-size:.95rem;display:block;font-weight:500}
+.end{text-align:center;padding:30px 0 70px}
+.end p{color:var(--muted);margin:0 0 22px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:0 auto;padding:14px 22px}
+.top .name{font-family:"Bowlby One","Arial Black",Impact,sans-serif;text-decoration:none;font-size:1.1rem}
+.top .btn{padding:8px 20px;min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:44px}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap,.top{padding-left:16px;padding-right:16px}
+  .hero{padding:24px 0 44px}
+  .crown{width:110px}
+  .tag{font-size:1.15rem}
+  .btns .btn{flex:1 1 100%;text-align:center}
+  section{padding:32px 0}
+  .feature{padding:16px;border-radius:20px}
+  .feature .btn{display:block;text-align:center}
+  .streams li{gap:12px}
+  .len{min-width:4.6ch;font-size:1.05rem}
+}
+.soon{text-align:center;padding-top:60px;padding-bottom:80px}
+.soon .box{background:var(--surface);border:3px solid var(--line);border-radius:26px;padding:48px 22px;margin-bottom:28px}
+.soon p{color:var(--muted);margin:14px 0 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <a class="name" href="./">MasterAnglod</a>
+  <a class="btn alt" href="./">Home</a>
+</nav>
+<main class="wrap soon">
+  <div class="box">
+    <h1>Merch</h1>
+    <h2 style="margin-top:22px">No merch available yet!</h2>
+    <p>Check back soon.</p>
+  </div>
+  <a class="btn main" href="https://www.youtube.com/@MasterAnglod?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+</main>
+<footer>MasterAnglod’s fan page</footer>
+</body>
+</html>

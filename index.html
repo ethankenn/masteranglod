@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MasterAnglod</title>
-<meta name="claude:search" content="Fan page for MasterAnglod, a gaming YouTube channel with a crowned penguin mascot. Visitors can read about the channel, see a featured BeamNG.Drive history video and recent R.E.P.O. streams, and open the channel to subscribe. Bold purple, pink and gold look. Similar to a streamer landing page.">
+<meta name="claude:search" content="Fan page for MasterAnglod, a gaming YouTube channel with a crowned penguin mascot. Visitors can read about the channel, open a merch page, see a featured BeamNG.Drive history video and recent R.E.P.O. streams, and open the channel to subscribe. Bold purple, pink and gold look. Similar to a streamer landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
@@ -33,14 +33,15 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.6;overflow-x:clip}
+*{min-width:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px}
 .hero{text-align:center;padding:56px 0 64px;background:radial-gradient(60% 80% at 50% 0%,var(--glow),transparent 70%)}
 .crown{width:150px;height:auto;display:block;margin:0 auto -6px;transform:rotate(-6deg)}
 h1,h2{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(2.6rem,11vw,5.6rem);letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,8.4vw,5.6rem);letter-spacing:.01em;overflow-wrap:anywhere}
 .tag{font-size:1.35rem;font-weight:700;color:var(--pink);margin:14px 0 6px}
 .sub{color:var(--muted);max-width:34ch;margin:0 auto 28px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -66,9 +67,30 @@ h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:18px}
 .end{text-align:center;padding:30px 0 70px}
 .end p{color:var(--muted);margin:0 0 22px}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:0 auto;padding:14px 22px}
+.top .name{font-family:"Bowlby One","Arial Black",Impact,sans-serif;text-decoration:none;font-size:1.1rem}
+.top .btn{padding:8px 20px;min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:44px}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap,.top{padding-left:16px;padding-right:16px}
+  .hero{padding:24px 0 44px}
+  .crown{width:110px}
+  .tag{font-size:1.15rem}
+  .btns .btn{flex:1 1 100%;text-align:center}
+  section{padding:32px 0}
+  .feature{padding:16px;border-radius:20px}
+  .feature .btn{display:block;text-align:center}
+  .streams li{gap:12px}
+  .len{min-width:4.6ch;font-size:1.05rem}
+}
 </style>
 </head>
 <body>
+<nav class="top" aria-label="Site">
+  <a class="name" href="./">MasterAnglod</a>
+  <a class="btn main" href="merch.html">Merch</a>
+</nav>
 <header class="hero">
   <div class="wrap">
     <svg class="crown" viewBox="0 0 120 80" role="img" aria-label="Golden crown with colorful gems">
